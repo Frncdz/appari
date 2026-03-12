@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a12" />
+  <meta name="description" content="Appari — Tus finanzas, en tus manos y bajo tu control" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Appari" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Appari — Gestión Financiera</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══ AMBIENT BACKGROUND ═══ -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- ═══ SCREEN: PIN LOCK ═══ -->
+  <section id="screen-pin" class="screen active">
+    <div class="pin-container glass-card">
+      <div class="app-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="url(#lg1)" stroke-width="2.5"/>
+            <path d="M16 28C16 28 18 32 24 32C30 32 32 28 32 28" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 20V24M28 20V24" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="lg1" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF8C42"/>
+                <stop offset="1" stop-color="#FFD166"/>
+              </linearGradient>
+              <linearGradient id="lg2" x1="16" y1="20" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF8C42"/>
+                <stop offset="1" stop-color="#FFD166"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="app-name">Appari</h1>
+      </div>
+      <p class="pin-tagline">Tus finanzas, en tus manos y bajo tu control</p>
+
+      <div id="pin-setup-phase">
+        <p class="pin-instruction" id="pin-instruction-text">Bienvenido. Crea tu PIN de seguridad de 4 dígitos.</p>
+        <div class="pin-dots" id="pin-dots">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="pin-error" id="pin-error"></div>
+        <div class="pin-keypad">
+          <button class="key" data-val="1">1</button>
+          <button class="key" data-val="2">2</button>
+          <button class="key" data-val="3">3</button>
+          <button class="key" data-val="4">4</button>
+          <button class="key" data-val="5">5</button>
+          <button class="key" data-val="6">6</button>
+          <button class="key" data-val="7">7</button>
+          <button class="key" data-val="8">8</button>
+          <button class="key" data-val="9">9</button>
+          <button class="key key-empty"></button>
+          <button class="key" data-val="0">0</button>
+          <button class="key key-del" id="pin-del">⌫</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SCREEN: DASHBOARD ═══ -->
+  <section id="screen-dashboard" class="screen">
+    <!-- Top Bar -->
+    <header class="top-bar glass-bar">
+      <div class="top-bar-left">
+        <div class="logo-sm">
+          <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+            <circle cx="24" cy="24" r="22" stroke="url(#lg3)" stroke-width="2.5"/>
+            <path d="M16 28C16 28 18 32 24 32C30 32 32 28 32 28" stroke="url(#lg4)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 20V24M28 20V24" stroke="url(#lg4)" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="lg3" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF8C42"/><stop offset="1" stop-color="#FFD166"/>
+              </linearGradient>
+              <linearGradient id="lg4" x1="16" y1="20" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF8C42"/><stop offset="1" stop-color="#FFD166"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">Appari</span>
+      </div>
+      <div class="top-bar-right">
+        <span class="current-month" id="current-month-label"></span>
+        <button class="icon-btn" id="btn-lock" title="Bloquear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scroll Content -->
+    <main class="dashboard-content">
+      <p class="dashboard-tagline">Tus finanzas, en tus manos y bajo tu control</p>
+
+      <!-- Balance Hero -->
+      <div class="balance-hero glass-card">
+        <p class="hero-label">Saldo Disponible</p>
+        <h2 class="hero-amount" id="hero-balance">S/ 0.00</h2>
+        <div class="hero-meta">
+          <div class="meta-item income-meta">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04L10.75 5.612V16.25A.75.75 0 0110 17z" clip-rule="evenodd"/></svg>
+            <div>
+              <span class="meta-label">Ingresos</span>
+              <span class="meta-val income-val" id="total-income">S/ 0.00</span>
+            </div>
+          </div>
+          <div class="meta-divider"></div>
+          <div class="meta-item expense-meta">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.96-4.158a.75.75 0 111.08 1.04l-5.25 5.5a.75.75 0 01-1.08 0l-5.25-5.5a.75.75 0 111.08-1.04l3.96 4.158V3.75A.75.75 0 0110 3z" clip-rule="evenodd"/></svg>
+            <div>
+              <span class="meta-label">Egresos</span>
+              <span class="meta-val expense-val" id="total-expense">S/ 0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-btn" id="btn-add-income">
+          <span class="action-icon income-icon">＋</span>
+          <span>Ingreso</span>
+        </button>
+        <button class="action-btn" id="btn-add-expense">
+          <span class="action-icon expense-icon">－</span>
+          <span>Egreso</span>
+        </button>
+        <button class="action-btn" id="btn-goals">
+          <span class="action-icon goal-icon">◎</span>
+          <span>Metas</span>
+        </button>
+        <button class="action-btn" id="btn-reports">
+          <span class="action-icon report-icon">⊞</span>
+          <span>Reporte</span>
+        </button>
+      </div>
+
+      <!-- Savings Goals Summary -->
+      <div class="section-header">
+        <h3 class="section-title">Metas de Ahorro</h3>
+        <button class="link-btn" id="btn-goals-2">Ver todas</button>
+      </div>
+      <div id="goals-preview" class="goals-preview"></div>
+
+      <!-- Recent Transactions -->
+      <div class="section-header">
+        <h3 class="section-title">Movimientos Recientes</h3>
+        <button class="link-btn" id="btn-export-csv">Exportar CSV</button>
+      </div>
+      <div id="transactions-list" class="transactions-list"></div>
+
+      <!-- PDF Report Button -->
+      <button class="report-btn glass-card" id="btn-pdf-report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Generar Reporte PDF Mensual
+      </button>
+
+      <div style="height: 2rem;"></div>
+    </main>
+  </section>
+
+  <!-- ═══ MODAL: ADD MOVEMENT ═══ -->
+  <div id="modal-movement" class="modal-overlay" hidden>
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-movement-title">Nuevo Movimiento</h3>
+        <button class="icon-btn modal-close" data-close="modal-movement">✕</button>
+      </div>
+      <form id="form-movement" class="modal-form" autocomplete="off">
+        <div class="form-tabs">
+          <button type="button" class="tab-btn active" data-type="income">Ingreso</button>
+          <button type="button" class="tab-btn" data-type="expense">Egreso</button>
+        </div>
+        <input type="hidden" id="movement-type" value="income" />
+        <div class="form-group">
+          <label class="form-label">Descripción</label>
+          <input class="form-input" type="text" id="movement-desc" placeholder="Ej: Sueldo mensual" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Monto (S/)</label>
+          <input class="form-input" type="number" id="movement-amount" placeholder="0.00" min="0.01" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Categoría</label>
+          <select class="form-input" id="movement-category">
+            <option value="Salario">Salario</option>
+            <option value="Negocio">Negocio</option>
+            <option value="Inversión">Inversión</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Alimentación">Alimentación</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Vivienda">Vivienda</option>
+            <option value="Salud">Salud</option>
+            <option value="Educación">Educación</option>
+            <option value="Entretenimiento">Entretenimiento</option>
+            <option value="Servicios">Servicios</option>
+            <option value="Ropa">Ropa</option>
+            <option value="Ahorro">Ahorro</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fecha</label>
+          <input class="form-input" type="date" id="movement-date" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notas (opcional)</label>
+          <input class="form-input" type="text" id="movement-notes" placeholder="Notas adicionales..." />
+        </div>
+        <button type="submit" class="submit-btn">Guardar Movimiento</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: GOALS ═══ -->
+  <div id="modal-goals" class="modal-overlay" hidden>
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Metas de Ahorro</h3>
+        <button class="icon-btn modal-close" data-close="modal-goals">✕</button>
+      </div>
+      <div id="goals-full-list" class="goals-full-list"></div>
+      <hr class="modal-divider" />
+      <form id="form-goal" class="modal-form" autocomplete="off">
+        <h4 class="form-subtitle">Nueva Meta</h4>
+        <div class="form-group">
+          <label class="form-label">Nombre de la meta</label>
+          <input class="form-input" type="text" id="goal-name" placeholder="Ej: Vacaciones en Cusco" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Monto objetivo (S/)</label>
+          <input class="form-input" type="number" id="goal-target" placeholder="0.00" min="1" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ahorro actual (S/)</label>
+          <input class="form-input" type="number" id="goal-current" placeholder="0.00" min="0" step="0.01" value="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fecha límite (opcional)</label>
+          <input class="form-input" type="date" id="goal-deadline" />
+        </div>
+        <button type="submit" class="submit-btn">Crear Meta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: PDF PREVIEW ═══ -->
+  <div id="modal-pdf" class="modal-overlay" hidden>
+    <div class="modal-card glass-card modal-wide">
+      <div class="modal-header">
+        <h3 class="modal-title">Reporte Mensual</h3>
+        <div class="modal-header-actions">
+          <button class="submit-btn sm-btn" id="btn-print-pdf">Imprimir / Guardar PDF</button>
+          <button class="icon-btn modal-close" data-close="modal-pdf">✕</button>
+        </div>
+      </div>
+      <div id="pdf-content" class="pdf-content"></div>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST ═══ -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
